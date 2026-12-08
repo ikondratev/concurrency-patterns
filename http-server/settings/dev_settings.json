@@ -1,7 +1,15 @@
 {
+    "env": "dev",
     "server": {
         "host": "localhost",
-        "port": 9191,
+        "port": 5555,
         "timeout_shutdown_second": 11
+    },
+    "db": {
+        "url": "postgres://postgres:postgres@localhost:5432/events?sslmode=disable",
+        "open_conn": 10,
+        "max_idle_conn": 5,
+        "max_life_time": 30,
+        "start_delay": 5
     }
 }

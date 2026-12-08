@@ -6,32 +6,35 @@ import (
 	"time"
 )
 
-func generator(ctx context.Context) <-chan int {
+ func generator(ctx context.Context) <-chan int {
 	out := make(chan int)
+
 	go func() {
 		defer close(out)
+
 		for i := range 10 {
 			select {
 			case <-ctx.Done():
-				return
+				return 
 			case out <- i + 1:
 			}
 		}
 	}()
 
 	return out
-}
+ }
 
-func doubler(ctx context.Context, input <-chan int) <-chan int {
-	out := make(chan int) 
+ func doubler(ctx context.Context, input <-chan int) <-chan int {
+	out := make(chan int)
 
 	go func() {
 		defer close(out)
+
 		for {
 			select {
 			case <-ctx.Done():
 				return
-			case v, ok := <- input:
+			case v, ok := <-input:
 				if !ok {
 					return
 				}
@@ -50,32 +53,28 @@ func doubler(ctx context.Context, input <-chan int) <-chan int {
 	}()
 
 	return out
-}
+ }
 
-func reader(ctx context.Context, input <-chan int) {
-	for i := range input {
-		fmt.Println(i)
-	}
-
+ func reader(ctx context.Context, input <-chan int) {
 	for {
 		select {
 		case <-ctx.Done():
 			return
-		case v, ok := <-input:
+		case v, ok := <- input:
 			if !ok {
 				return
 			}
 			fmt.Println(v)
 		}
 	}
-}
+ }
+
 
 func main() {
 	start := time.Now()
-	ctx, cancel := context.WithTimeout(context.Background(), 1 * time.Second)
+	ctx, cancel := context.WithTimeout(context.Background(), 2 * time.Second)
 	defer cancel()
 
 	reader(ctx, doubler(ctx, generator(ctx)))
-	
-	fmt.Println("Duration:", time.Since(start))
+	fmt.Println("la:", time.Since(start))
 }
