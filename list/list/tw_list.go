@@ -6,13 +6,7 @@ type TWList[T any] struct {
 	prev *TWList[T]
 }
 
-func NewTwList[T any](data T) *TWList[T] {
-	return &TWList[T] {
-		data: data,
-	}
-}
-
-func (l *TWList[T]) Data() T {
+func (l *TWList[T]) Data()T {
 	return l.data
 }
 
@@ -22,6 +16,12 @@ func (l *TWList[T]) Next() Forward[T] {
 	}
 
 	return l.next
+}
+
+func NewTwList[T any](data T) *TWList[T] {
+	return &TWList[T]{
+		data: data,
+	}
 }
 
 func (l *TWList[T]) Push(data T) {
@@ -38,11 +38,10 @@ func (l *TWList[T]) Push(data T) {
 
 func (l *TWList[T]) PushPop(data T) *TWList[T] {
 	var head *TWList[T]
-	node := l
+	node := l 
 	for node != nil && node.prev != nil {
 		node = node.prev
 	}
-
 	head = &TWList[T]{
 		data: data,
 		next: node,
@@ -57,10 +56,10 @@ func (l *TWList[T]) PushPop(data T) *TWList[T] {
 
 func (l *TWList[T]) Reverse() *TWList[T] {
 	var head *TWList[T]
-	node := l
+	node := l 
 	for node != nil {
 		next := node.next
-		node.next, node.prev = node.prev, node.next
+		node.prev, node.next = node.next, node.prev
 		head = node
 		node = next
 	}

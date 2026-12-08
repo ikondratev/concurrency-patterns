@@ -1,7 +1,6 @@
 package main
 
 import (
-	"fmt"
 	"os"
 
 	"github.com/kilia/http-example/internal/app"
@@ -17,12 +16,10 @@ func main() {
 
 	application, err := app.New(env)
 	if err != nil {
-		fmt.Println("New application erro:", err)
-		os.Exit(1)
+		panic(err)
 	}
 
 	if err := application.Run(); err != nil {
-		fmt.Println("Server error:", err)
-		os.Exit(1)
+		panic(err)
 	}
 }
