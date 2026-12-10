@@ -32,7 +32,6 @@ func fanIn(ctx context.Context, chans ...<-chan int) <-chan int {
 				}
 			}()
 		}
-
 		wg.Wait()
 		close(out)
 	}()
